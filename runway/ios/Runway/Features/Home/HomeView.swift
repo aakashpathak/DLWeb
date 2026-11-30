@@ -106,13 +106,14 @@ struct HomeView: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: router.scrollTarget) { _, target in
                 guard let target else { return }
-                // A point a fifth of the way down sits below the navigation bar and its
-                // blur, so the plan's title stays readable.
-                withAnimation(.snappy) { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.2)) }
+                // Put the card's top edge just below the navigation bar and its blur.
+                withAnimation(.snappy) { proxy.scrollTo(Self.marker(target), anchor: UnitPoint(x: 0.5, y: 0.17)) }
                 router.scrollTarget = nil
             }
         }
     }
+
+    private static func marker(_ id: UUID) -> String { "top-\(id.uuidString)" }
 
     private func section(_ group: TaskGroup, now: Date, overlaps: [UUID: [PlanTask]]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -138,8 +139,9 @@ struct HomeView: View {
 
             ForEach(group.tasks) { task in
                 VStack(spacing: 0) {
-                    // Scroll marker just above the card (see `scrollTarget`).
-                    Color.clear.frame(height: 0).id(task.id)
+                    // Zero-height scroll marker just above the card. Its own id, because the
+                    // ForEach already tags the whole (tall) card with task.id.
+                    Color.clear.frame(height: 0).id(Self.marker(task.id))
                     card(task, now: now, overlaps: overlaps[task.id] ?? [])
                 }
             }
