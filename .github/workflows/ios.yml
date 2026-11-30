@@ -70,7 +70,16 @@ jobs:
           status=$?
           grep -E "(error|warning):" archive.log | sort -u | head -100 || true
           tail -3 archive.log
-          exit $status
+          [ $status -eq 0 ] || exit $status
+          # What App Store Connect checks: permission texts, encryption answer, icon, privacy manifest.
+          app=build/Runway.xcarchive/Products/Applications/Runway.app
+          plutil -p "$app/Info.plist" | grep -E "CFBundleDisplayName|CFBundleIconName|MinimumOSVersion|ITSAppUsesNonExemptEncryption|NSMicrophoneUsageDescription|NSSpeechRecognitionUsageDescription|UILaunchScreen"
+          for key in NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription ITSAppUsesNonExemptEncryption CFBundleIconName; do
+            plutil -extract "$key" raw "$app/Info.plist" > /dev/null || { echo "Missing $key"; exit 1; }
+          done
+          test -f "$app/PrivacyInfo.xcprivacy" || { echo "Missing privacy manifest"; exit 1; }
+          test -f "$app/Assets.car" || { echo "Missing asset catalog"; exit 1; }
+          echo "Bundle checks passed"
       - name: Screenshots
         run: bash tools/screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/Runway.app build/shots
       - name: Upload screenshots
