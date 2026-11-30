@@ -34,7 +34,8 @@ is connected (see `SETUP.md`).
 | `sw.js`, `manifest.webmanifest`, `icons/` | Installable app: offline shell, home-screen icon. |
 | `plan-contract.js`, `ai.js` | Shared plan schema/prompt/normalizer, and the phone-side client for the server or the Claude API. |
 | `backend/` | The planning server (Node, one file). Claude or local model. |
-| `tests/*.test.mjs` | `node --test tests/*.test.mjs` — 26 tests on parsing, planning, the AI client and the contract. |
+| `ios/` | The native iPhone app (SwiftUI). Same planning ideas, Swift core with unit tests. Ship it with `ios/TESTFLIGHT.md`. |
+| `tests/*.test.mjs` | `node --test tests/*.test.mjs` — 31 tests on parsing, planning, the AI client and the contract. |
 | `tests/make-icons.mjs` | Regenerates the icons (no dependencies). |
 
 ## Design decisions (for ADHD)

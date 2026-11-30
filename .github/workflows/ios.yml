@@ -1,0 +1,92 @@
+name: iOS app
+on:
+  push:
+    branches: [master, claude/adhd-task-planning-app-8iudou]
+    paths: ['runway/ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['runway/ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Core logic tests
+    runs-on: macos-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: runway/ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: |
+          swift --version
+          swift test 2>&1 | tee swift-test.log
+          exit ${PIPESTATUS[0]}
+
+  app:
+    # Two kinds of Mac, because hosted Apple-silicon runners are sometimes out of
+    # capacity; whichever starts first gives a result.
+    name: App build, archive, screenshots (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: runway/ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          major=$(xcodebuild -version | awk 'NR==1 {split($2, v, "."); print v[1]}')
+          if [ "$major" -lt 26 ]; then
+            newest=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+            [ -n "$newest" ] && sudo xcode-select -s "$newest"
+          fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+      - name: Build for the simulator
+        run: |
+          set +e
+          xcodebuild -project Runway.xcodeproj -scheme Runway -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO build > build.log 2>&1
+          status=$?
+          grep -E "(error|warning):" build.log | grep -v "^ld: warning" | sort -u | head -300 || true
+          tail -3 build.log
+          exit $status
+      - name: Archive for devices (unsigned)
+        run: |
+          set +e
+          xcodebuild -project Runway.xcodeproj -scheme Runway -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/Runway.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive > archive.log 2>&1
+          status=$?
+          grep -E "(error|warning):" archive.log | sort -u | head -100 || true
+          tail -3 archive.log
+          [ $status -eq 0 ] || exit $status
+          # What App Store Connect checks: permission texts, encryption answer, icon, privacy manifest.
+          app=build/Runway.xcarchive/Products/Applications/Runway.app
+          plutil -p "$app/Info.plist" | grep -E "CFBundleDisplayName|CFBundleIconName|MinimumOSVersion|ITSAppUsesNonExemptEncryption|NSMicrophoneUsageDescription|NSSpeechRecognitionUsageDescription|UILaunchScreen"
+          for key in NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription ITSAppUsesNonExemptEncryption CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName; do
+            plutil -extract "$key" raw "$app/Info.plist" > /dev/null || { echo "Missing $key"; exit 1; }
+          done
+          test -f "$app/PrivacyInfo.xcprivacy" || { echo "Missing privacy manifest"; exit 1; }
+          test -f "$app/Assets.car" || { echo "Missing asset catalog"; exit 1; }
+          echo "Bundle checks passed"
+      - name: Screenshots
+        run: bash tools/screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/Runway.app build/shots
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runway-screenshots-${{ matrix.runner }}
+          path: runway/ios/build/shots
+          if-no-files-found: ignore
+          retention-days: 14

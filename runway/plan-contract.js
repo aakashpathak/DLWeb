@@ -11,6 +11,8 @@ import { DEFAULT_PREFS } from './planner.js';
 export const STEP_KINDS = ['wake', 'prep', 'transition', 'travel', 'buffer', 'anchor', 'research', 'action'];
 const MIN = 60000;
 
+// Structured outputs accept a subset of JSON Schema: nullable fields use anyOf, and
+// numeric bounds (minimum/maximum) are left out; normalizePlan clamps values instead.
 export const PLAN_SCHEMA = {
   type: 'object',
   additionalProperties: false,
@@ -18,11 +20,11 @@ export const PLAN_SCHEMA = {
   properties: {
     title: { type: 'string', description: 'Task name, max 6 words, no times/durations' },
     kind: { type: 'string', enum: ['timed', 'project'] },
-    anchor: { type: ['string', 'null'], description: 'YYYY-MM-DDTHH:MM local. The moment the activity itself starts / you must be there. null for project.' },
-    finishBy: { type: ['string', 'null'], description: 'YYYY-MM-DDTHH:MM local. Hard time by which EVERYTHING must be finished, if they said one (e.g. "ready by 9"). Else null.' },
-    deadline: { type: ['string', 'null'], description: 'For projects: date by which it must be done, else null' },
-    location: { type: ['string', 'null'] },
-    travelMin: { type: ['integer', 'null'], description: 'One-way travel minutes if going somewhere, else null' },
+    anchor: { anyOf: [{ type: 'string' }, { type: 'null' }], description: 'YYYY-MM-DDTHH:MM local. The moment the activity itself starts / you must be there. null for project.' },
+    finishBy: { anyOf: [{ type: 'string' }, { type: 'null' }], description: 'YYYY-MM-DDTHH:MM local. Hard time by which EVERYTHING must be finished, if they said one (e.g. "ready by 9"). Else null.' },
+    deadline: { anyOf: [{ type: 'string' }, { type: 'null' }], description: 'For projects: date by which it must be done, else null' },
+    location: { anyOf: [{ type: 'string' }, { type: 'null' }] },
+    travelMin: { anyOf: [{ type: 'integer' }, { type: 'null' }], description: 'One-way travel minutes if going somewhere, else null' },
     repeat: { type: 'string', enum: ['none', 'daily', 'weekdays', 'weekly'] },
     summary: { type: 'string', description: 'Max 8 words about the plan, no clock times (the app adds them)' },
     questions: { type: 'array', items: { type: 'string' }, description: 'Empty unless a vital fact is missing (max 1)' },
@@ -34,7 +36,7 @@ export const PLAN_SCHEMA = {
         required: ['title', 'durationMin', 'when', 'kind'],
         properties: {
           title: { type: 'string', description: 'Short, concrete, imperative' },
-          durationMin: { type: 'integer', minimum: 0 },
+          durationMin: { type: 'integer', description: 'Whole minutes, 0 or more' },
           when: { type: 'string', enum: ['night_before', 'before', 'anchor', 'after'], description: 'before = leads up to the anchor (chronological order); anchor = the activity itself (exactly one); after = follows it' },
           kind: { type: 'string', enum: STEP_KINDS },
         },

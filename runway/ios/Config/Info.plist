@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Runway listens when you tap the mic, so you can say a plan instead of typing it.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Runway turns what you say into text on your iPhone to plan your task.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Runway adds a plan to your calendar only when you tap Add to Calendar.</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+</dict>
+</plist>
