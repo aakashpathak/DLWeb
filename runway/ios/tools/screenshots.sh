@@ -32,12 +32,19 @@ xcrun simctl status_bar "$UDID" override --time "6:02" --batteryState charged --
 xcrun simctl install "$UDID" "$APP"
 
 shoot() { # appearance screen [extra args...]
-  local appearance="$1" screen="$2"
+  local appearance="$1" screen="$2" file
   shift 2
+  file="$OUT/$appearance-$screen.png"
   xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -RunwayDemo YES -RunwayScreen "$screen" "$@" > /dev/null
   sleep 6
-  xcrun simctl io "$UDID" screenshot --type=png "$OUT/$appearance-$screen.png" > /dev/null 2>&1
-  echo "saved $appearance-$screen"
+  # A blank frame (app still launching on a slow CI machine) compresses to almost nothing.
+  for attempt in 1 2 3 4; do
+    xcrun simctl io "$UDID" screenshot --type=png "$file" > /dev/null 2>&1
+    [ "$(stat -f%z "$file")" -gt 120000 ] && break
+    echo "  $appearance-$screen looked blank, waiting"
+    sleep 4
+  done
+  echo "saved $appearance-$screen ($(stat -f%z "$file") bytes)"
 }
 
 # Warm-up launch so the first real screenshot isn't caught mid-launch.

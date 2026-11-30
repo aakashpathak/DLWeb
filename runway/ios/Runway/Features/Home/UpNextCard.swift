@@ -68,22 +68,19 @@ struct UpNextCard: View {
         .accessibilityElement(children: .contain)
     }
 
-    @ViewBuilder
+    /// A solid white pill: readable on every gradient, in light and dark mode.
     private var doneButton: some View {
-        let label = Label("Done", systemImage: "checkmark")
-            .font(.headline)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-        if #available(iOS 26.0, *) {
-            Button(action: onDone) { label }
-                .buttonStyle(.glass)
-                .accessibilityLabel("Mark \(item.step.title) done")
-        } else {
-            Button(action: onDone) { label }
-                .buttonStyle(.bordered)
-                .tint(.white)
-                .accessibilityLabel("Mark \(item.step.title) done")
+        Button(action: onDone) {
+            Label("Done", systemImage: "checkmark")
+                .font(.headline)
+                .foregroundStyle(Color.black.opacity(0.85))
+                .padding(.horizontal, 18)
+                .padding(.vertical, 11)
+                .background(.white, in: Capsule())
+                .shadow(color: .black.opacity(0.15), radius: 8, y: 3)
         }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityLabel("Mark \(item.step.title) done")
     }
 
     private var context: String {

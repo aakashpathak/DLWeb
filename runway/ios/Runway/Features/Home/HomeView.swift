@@ -53,7 +53,7 @@ struct HomeView: View {
             guard new > old, store.settings.notificationsEnabled, !env.isDemo else { return }
             Task { _ = await env.notifications.requestAuthorization() }
         }
-        .task { startUp() }
+        .task { await startUp() }
     }
 
     // MARK: Content
@@ -106,9 +106,9 @@ struct HomeView: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: router.scrollTarget) { _, target in
                 guard let target else { return }
-                // A point 14% down the screen sits just below the navigation bar,
-                // so the plan's title stays in view.
-                withAnimation(.snappy) { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.14)) }
+                // A point a fifth of the way down sits below the navigation bar and its
+                // blur, so the plan's title stays readable.
+                withAnimation(.snappy) { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.2)) }
                 router.scrollTarget = nil
             }
         }
@@ -187,7 +187,9 @@ struct HomeView: View {
         }
     }
 
-    private func startUp() {
+    private func startUp() async {
+        // Presenting a sheet in the very first frame can be dropped; wait until the window is up.
+        try? await Task.sleep(for: .milliseconds(400))
         if env.isDemo {
             showDemoScreen()
         } else if !store.settings.hasSeenWelcome {

@@ -44,12 +44,15 @@ struct FlowLayout: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        // Wrap against the same width sizeThatFits used (the proposal), not the tight bounds,
+        // so rounding can't push the last chip onto a new line.
+        let maxX = bounds.minX + (proposal.width ?? bounds.width) + 0.5
         var x = bounds.minX
         var y = bounds.minY
         var rowHeight: CGFloat = 0
         for view in subviews {
             let size = view.sizeThatFits(.unspecified)
-            if x > bounds.minX && x + size.width > bounds.maxX {
+            if x > bounds.minX && x + size.width > maxX {
                 x = bounds.minX
                 y += rowHeight + spacing
                 rowHeight = 0
@@ -58,6 +61,16 @@ struct FlowLayout: Layout {
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }
+    }
+}
+
+/// Shrinks a little while pressed, like system buttons.
+struct PressableButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
     }
 }
 
@@ -91,7 +104,8 @@ struct CardBackground: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion)) { context in
+        // Still in demo mode too, so screenshots are steady.
+        TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion || AppClock.isPinned)) { context in
             let t = Float(context.date.timeIntervalSinceReferenceDate)
             let drift: Float = reduceMotion ? 0 : 0.10 * sin(t * 0.5)
             let points: [SIMD2<Float>] = [
