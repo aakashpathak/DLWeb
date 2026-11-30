@@ -45,3 +45,10 @@ $RECYCLE.BIN/
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Runway iOS build output
+runway/ios/.build/
+runway/ios/build/
+runway/ios/.swiftpm/
+xcuserdata/
+*.xcuserstate
