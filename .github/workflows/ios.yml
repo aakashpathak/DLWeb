@@ -28,9 +28,15 @@ jobs:
           exit ${PIPESTATUS[0]}
 
   app:
-    name: App build, archive, screenshots
-    runs-on: macos-latest
-    timeout-minutes: 45
+    # Two kinds of Mac, because hosted Apple-silicon runners are sometimes out of
+    # capacity; whichever starts first gives a result.
+    name: App build, archive, screenshots (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: runway/ios
@@ -38,6 +44,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Toolchain
         run: |
+          major=$(xcodebuild -version | awk 'NR==1 {split($2, v, "."); print v[1]}')
+          if [ "$major" -lt 26 ]; then
+            newest=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+            [ -n "$newest" ] && sudo xcode-select -s "$newest"
+          fi
           xcodebuild -version
           xcrun simctl list runtimes
       - name: Build for the simulator
@@ -66,7 +77,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: runway-screenshots
+          name: runway-screenshots-${{ matrix.runner }}
           path: runway/ios/build/shots
           if-no-files-found: ignore
           retention-days: 14
