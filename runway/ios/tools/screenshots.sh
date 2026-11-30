@@ -36,7 +36,7 @@ shoot() { # appearance screen [extra args...]
   shift 2
   file="$OUT/$appearance-$screen.png"
   xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -RunwayDemo YES -RunwayScreen "$screen" "$@" > /dev/null
-  sleep 6
+  sleep 9
   # A blank frame (app still launching on a slow CI machine) compresses to almost nothing.
   for attempt in 1 2 3 4; do
     xcrun simctl io "$UDID" screenshot --type=png "$file" > /dev/null 2>&1
