@@ -74,7 +74,7 @@ jobs:
           # What App Store Connect checks: permission texts, encryption answer, icon, privacy manifest.
           app=build/Runway.xcarchive/Products/Applications/Runway.app
           plutil -p "$app/Info.plist" | grep -E "CFBundleDisplayName|CFBundleIconName|MinimumOSVersion|ITSAppUsesNonExemptEncryption|NSMicrophoneUsageDescription|NSSpeechRecognitionUsageDescription|UILaunchScreen"
-          for key in NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription ITSAppUsesNonExemptEncryption CFBundleIconName; do
+          for key in NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription ITSAppUsesNonExemptEncryption CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName; do
             plutil -extract "$key" raw "$app/Info.plist" > /dev/null || { echo "Missing $key"; exit 1; }
           done
           test -f "$app/PrivacyInfo.xcprivacy" || { echo "Missing privacy manifest"; exit 1; }
