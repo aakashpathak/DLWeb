@@ -44,7 +44,7 @@ final class TaskStore {
     /// The next copy of a repeating task that was just created, for a banner.
     private(set) var lastSpawned: PlanTask?
 
-    @ObservationIgnored let fileURL: URL?
+    let fileURL: URL?
     @ObservationIgnored var calendar: Calendar = .current
     @ObservationIgnored var onChange: (() -> Void)?
     @ObservationIgnored private var pendingSave: Task<Void, Never>?

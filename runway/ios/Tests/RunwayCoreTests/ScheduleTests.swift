@@ -152,7 +152,11 @@ final class EditTests: XCTestCase {
         edit.travelMinutes = 40
         let engine = PlanningEngine(smart: SmartPlannerConfig(), prefs: Prefs(), calendar: T.cal)
         let moved = await engine.apply(edit, to: smart, now: T.now)
-        XCTAssertEqual(moved.steps.first { $0.kind == .travel }?.durationMinutes, 48)
+        let travel = try XCTUnwrap(moved.steps.first { $0.kind == .travel })
+        XCTAssertTrue(travel.title.contains("40 min + 8 min traffic"), travel.title)
+        // 48 minutes, plus the slack that puts "leave" on a 5-minute mark.
+        XCTAssertEqual(travel.durationMinutes, 50)
+        XCTAssertEqual(T.cal.component(.minute, from: moved.keyTimes.leave!) % 5, 0)
         XCTAssertLessThan(moved.keyTimes.leave!, smart.keyTimes.leave!)
     }
 

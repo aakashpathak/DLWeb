@@ -36,10 +36,10 @@ final class FakeNetwork: @unchecked Sendable {
 
     var transport: SmartPlanner.Transport {
         { [self] request in
-            self.lock.lock()
-            defer { self.lock.unlock() }
-            self.requests.append(request)
-            let (status, body) = self.responses.isEmpty ? (500, "{}") : self.responses.removeFirst()
+            let (status, body) = self.lock.withLock {
+                self.requests.append(request)
+                return self.responses.isEmpty ? (500, "{}") : self.responses.removeFirst()
+            }
             let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
             return (Data(body.utf8), response)
         }
@@ -52,8 +52,13 @@ final class FakeNetwork: @unchecked Sendable {
     }
 
     static func message(_ planJSON: String) -> String {
-        let escaped = planJSON.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
-        return #"{"type":"message","model":"claude-sonnet-5-5","stop_reason":"end_turn","content":[{"type":"thinking","thinking":"","signature":"x"},{"type":"text","text":""# + escaped + #""}]}"#
+        let object: [String: Any] = [
+            "type": "message",
+            "stop_reason": "end_turn",
+            "content": [["type": "thinking", "thinking": "", "signature": "x"], ["type": "text", "text": planJSON]],
+        ]
+        let data = try! JSONSerialization.data(withJSONObject: object)
+        return String(decoding: data, as: UTF8.self)
     }
 }
 
