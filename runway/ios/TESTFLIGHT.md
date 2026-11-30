@@ -28,6 +28,7 @@ The first time, the iPhone needs **Settings → Privacy & Security → Developer
 [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps** → **+** → **New App**:
 - Platform **iOS**, Name **Runway** (if taken: *Runway: Plan Backwards*)
 - Language **English (U.S.)**, Bundle ID: the one from step 2, SKU: `runway`
+  (Xcode registers the Bundle ID when you pick your Team. Not in the list yet? Wait a minute and reload.)
 
 ## 5. Upload a build
 1. Device menu at the top of Xcode → **Any iOS Device (arm64)**.

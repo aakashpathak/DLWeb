@@ -100,6 +100,8 @@ struct HomeView: View {
                 .animation(.snappy, value: store.tasks)
                 .animation(.snappy, value: queue.pending)
                 .animation(.snappy, value: router.expanded)
+                // Haptic when the step to do now changes.
+                .sensoryFeedback(.impact(weight: .medium), trigger: upNext?.step.id)
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: router.scrollTarget) { _, target in

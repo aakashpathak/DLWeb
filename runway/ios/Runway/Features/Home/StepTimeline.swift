@@ -146,6 +146,7 @@ struct StepRow: View {
                     .padding(.vertical, -4)
             }
         }
+        .sensoryFeedback(.selection, trigger: step.isDone)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(step.isDone ? .isSelected : [])
         .accessibilityAction(named: step.isDone ? "Mark not done" : "Mark done", onToggle)
