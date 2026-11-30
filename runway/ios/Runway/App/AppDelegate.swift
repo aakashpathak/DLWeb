@@ -27,6 +27,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             if let taskID {
                 if tappedDone, let stepID {
                     env.store.setStep(stepID, of: taskID, done: true)
+                    // The app may be suspended right after this, so don't wait for the debounced save.
+                    env.store.saveNow()
                 } else {
                     env.router.focus(taskID)
                 }

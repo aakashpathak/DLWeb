@@ -104,7 +104,9 @@ struct HomeView: View {
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: router.scrollTarget) { _, target in
                 guard let target else { return }
-                withAnimation(.snappy) { proxy.scrollTo(target, anchor: .top) }
+                // A point 14% down the screen sits just below the navigation bar,
+                // so the plan's title stays in view.
+                withAnimation(.snappy) { proxy.scrollTo(target, anchor: UnitPoint(x: 0.5, y: 0.14)) }
                 router.scrollTarget = nil
             }
         }
@@ -133,8 +135,11 @@ struct HomeView: View {
             .accessibilityAddTraits(.isHeader)
 
             ForEach(group.tasks) { task in
-                card(task, now: now, overlaps: overlaps[task.id] ?? [])
-                    .id(task.id)
+                VStack(spacing: 0) {
+                    // Scroll marker just above the card (see `scrollTarget`).
+                    Color.clear.frame(height: 0).id(task.id)
+                    card(task, now: now, overlaps: overlaps[task.id] ?? [])
+                }
             }
         }
     }

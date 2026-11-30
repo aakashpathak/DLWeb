@@ -23,8 +23,13 @@ struct StepTimeline: View {
             var header: String?
             if let start = step.startAt {
                 var day = Fmt.day(start, now: now)
-                if step.isNightBefore && day == "Today" { day = "Tonight" }
-                if step.isNightBefore && day != "Tonight" { day += " night" }
+                if step.isNightBefore {
+                    switch day {
+                    case "Today": day = "Tonight"
+                    case "Yesterday": day = "Last night"
+                    default: day += " night"
+                    }
+                }
                 if day != lastDay && (lastDay != nil || task.steps.contains(where: \.isNightBefore)) { header = day }
                 lastDay = day
             }

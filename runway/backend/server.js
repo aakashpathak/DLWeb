@@ -26,7 +26,7 @@ const cfg = {
   token: process.env.RUNWAY_TOKEN || '',
   origins: (process.env.ALLOWED_ORIGINS || '*').split(',').map((s) => s.trim()).filter(Boolean),
   claudeModel: process.env.CLAUDE_MODEL || 'claude-sonnet-5',
-  claudeEffort: process.env.CLAUDE_EFFORT || 'medium',
+  claudeEffort: process.env.CLAUDE_EFFORT || 'low',
   ollamaUrl: (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/$/, ''),
   ollamaModel: process.env.OLLAMA_MODEL || 'qwen2.5:7b',
 };
@@ -130,7 +130,9 @@ const server = http.createServer(async (req, res) => {
       const { plan, model } = cfg.provider === 'ollama' ? await planWithOllama(args) : await planWithClaude(args);
       const normalized = normalizePlan(plan, { toISO: (s) => localToISO(s, args.tz) });
       console.log(`[plan] ${model} ${Date.now() - started}ms "${text.slice(0, 60)}" -> ${normalized.steps.length} steps`);
-      return send(res, 200, { plan: normalized, model, provider: cfg.provider });
+      // `plan` has clock times for the web app; `draft` is the model's raw plan, which the
+      // iOS app lays out itself.
+      return send(res, 200, { plan: normalized, draft: plan, model, provider: cfg.provider });
     } catch (e) {
       const status = e.status || (e instanceof Anthropic.AuthenticationError ? 401 : e instanceof Anthropic.RateLimitError ? 429 : e instanceof Anthropic.APIError ? 502 : 500);
       const msg = e instanceof Anthropic.AuthenticationError ? 'The server’s Anthropic API key was rejected.' : e.message || 'Planning failed';

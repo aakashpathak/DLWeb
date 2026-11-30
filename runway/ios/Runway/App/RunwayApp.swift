@@ -14,7 +14,11 @@ struct RunwayApp: App {
                 .environment(env.queue)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { env.appBecameActive() }
+            switch phase {
+            case .active: env.appBecameActive()
+            case .background: env.store.saveNow()
+            default: break
+            }
         }
     }
 }

@@ -9,6 +9,13 @@ enum DemoData {
         Calendar.current.date(bySettingHour: 6, minute: 2, second: 0, of: Date()) ?? Date()
     }
 
+    /// No plans yet: what a new person sees after the welcome screen.
+    static func emptySnapshot() -> StoreSnapshot {
+        var snapshot = StoreSnapshot()
+        snapshot.settings.hasSeenWelcome = true
+        return snapshot
+    }
+
     static func snapshot() -> StoreSnapshot {
         let cal = Calendar.current
         let now = self.now

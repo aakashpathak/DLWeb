@@ -143,12 +143,16 @@ struct SettingsView: View {
                         Image(systemName: key.symbol)
                             .foregroundStyle(.tint)
                             .frame(width: 24)
-                        Text(key.label)
-                        Spacer(minLength: 8)
-                        Text(store.prefs.display(key))
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(key.label)
+                            Text(store.prefs.display(key))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .monospacedDigit()
+                                .contentTransition(.numericText())
+                        }
                     }
+                    .animation(.snappy, value: store.prefs[key])
                 }
             }
         } header: {

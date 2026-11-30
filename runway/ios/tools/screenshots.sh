@@ -35,7 +35,7 @@ shoot() { # appearance screen [extra args...]
   local appearance="$1" screen="$2"
   shift 2
   xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE" -RunwayDemo YES -RunwayScreen "$screen" "$@" > /dev/null
-  sleep 4
+  sleep 6
   xcrun simctl io "$UDID" screenshot --type=png "$OUT/$appearance-$screen.png" > /dev/null 2>&1
   echo "saved $appearance-$screen"
 }
@@ -47,6 +47,7 @@ sleep 8
 for appearance in light dark; do
   xcrun simctl ui "$UDID" appearance "$appearance"
   shoot "$appearance" home
+  shoot "$appearance" empty
   shoot "$appearance" plan
   shoot "$appearance" capture -RunwayDemoTranscript "Dentist at 8 tomorrow at Bright Smile, it's 20 minutes away"
   shoot "$appearance" edit

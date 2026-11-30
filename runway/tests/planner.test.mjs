@@ -41,7 +41,10 @@ test('open-ended task has no anchor and gets research steps', () => {
 });
 
 test('day-of plan is backwards from anchor and includes wake up for morning events', () => {
-  const anchor = new Date(2026, 8, 10, 8, 0);
+  // A week from now: the night-before step is only added while that evening is still ahead.
+  const anchor = new Date();
+  anchor.setDate(anchor.getDate() + 7);
+  anchor.setHours(8, 0, 0, 0);
   const task = { title: 'Doctor appointment', anchor: anchor.toISOString(), travelMin: 45 };
   const steps = buildPlan(task, DEFAULT_PREFS);
   const timed = steps.filter((s) => s.startAt && !s.title.startsWith('Night before'));

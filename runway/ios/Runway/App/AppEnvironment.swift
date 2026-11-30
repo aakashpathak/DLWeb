@@ -19,7 +19,7 @@ final class AppEnvironment {
         demoScreen = defaults.string(forKey: "RunwayScreen")
         if isDemo {
             AppClock.pinnedStart = DemoData.now
-            store = TaskStore(fileURL: nil, seed: DemoData.snapshot())
+            store = TaskStore(fileURL: nil, seed: demoScreen == "empty" ? DemoData.emptySnapshot() : DemoData.snapshot())
         } else {
             store = TaskStore(fileURL: TaskStore.defaultFileURL)
         }

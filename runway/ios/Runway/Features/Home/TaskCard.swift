@@ -64,7 +64,7 @@ struct TaskCard: View {
                         .padding(.top, 2)
                 }
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
             Image(systemName: "chevron.down")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)

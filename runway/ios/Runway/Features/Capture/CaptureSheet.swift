@@ -121,14 +121,16 @@ struct CaptureSheet: View {
             MicButton(isListening: speech.isListening, level: speech.level) {
                 if speech.isListening { speech.finish() } else { Task { await listen() } }
             }
-            Spacer(minLength: 0)
             if !speech.isListening {
+                Spacer(minLength: 0)
                 planButton
             }
         }
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, 20)
         .padding(.top, 8)
         .padding(.bottom, 12)
+        .animation(.snappy, value: speech.isListening)
     }
 
     private var planButton: some View {
