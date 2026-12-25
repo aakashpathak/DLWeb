@@ -134,7 +134,7 @@ export default {
       size: 88,
     });
     k.say(t, 'Confucius', { at: b(6.4), out: b(11.1), y: 132 + q.h + 44, size: 40, weight: 500, color: k.T.sub, balance: false });
-    k.say(t, 'Small steps, when taken consistently, can move mountains.', { at: b(11.6), out: b(15.9), size: 96 });
+    k.say(t, 'Take small steps consistently and you can move mountains.', { at: b(11.6), out: b(15.9), size: 96 });
     k.say(t, 'Do you ever wish that you could ask the most successful people how they got started?', {
       at: b(16.3),
       out: b(22.6),

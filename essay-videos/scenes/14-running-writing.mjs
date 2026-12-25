@@ -152,7 +152,7 @@ export default {
       lineAt,
       pts,
       mark,
-      hook: layout('In five to ten years, writing would actually become a sport.', HOOK),
+      hook: layout('In five to ten years, people will write as a sport.', HOOK),
     };
   },
   draw(k, t, s) {
@@ -312,9 +312,9 @@ export default {
       k.dot(d.x, d.y, d.r);
     }
 
-    k.say(t, 'In five to ten years, writing would actually become a sport.', { mode: 'still', out: b(8), noDot: true, ...HOOK });
-    k.say(t, 'Walking and running became optional.', { at: b(8.6), out: b(14.8), size: 108, leading: 1.06 });
-    k.say(t, 'I think writing is becoming optional, and even reading too.', { at: b(15.4), out: b(23), size: 96 });
+    k.say(t, 'In five to ten years, people will write as a sport.', { mode: 'still', out: b(8), noDot: true, ...HOOK });
+    k.say(t, 'In modern life, we only walk when we need to.', { at: b(8.6), out: b(14.8), size: 108, leading: 1.06 });
+    k.say(t, 'We will only read or write the minimum amount we need.', { at: b(15.4), out: b(23), size: 96 });
     k.say(t, 'People will come to ultra-writing marathons and write continuously,', { at: b(23.9), out: b(30.1), size: 88 });
     ['for four hours straight,', 'six hours straight,', 'one day straight.'].forEach((q, i) =>
       k.say(t, q, { at: b([30.8, 33.4, 36.4][i]), out: b(41), y: 132 + i * 110, size: 98, stagger: 0.05 }),

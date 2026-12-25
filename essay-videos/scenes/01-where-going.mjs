@@ -307,7 +307,7 @@ export default {
     });
     k.say(t, 'You get in “the flow.”', { at: b(16.6), out: b(19.5), size: 116, leading: 1.06 });
     k.say(t, 'Find things that feel like work to others but play to you.', { at: b(20), out: b(25), size: 96 });
-    k.say(t, 'Once it’s there, you can light up a whole town with it.', { at: b(25.4), out: END - 0.3, size: 100 });
+    k.say(t, 'Find a passion and you can light up a whole town with it.', { at: b(25.4), out: END - 0.3, size: 100 });
     const tip = line.p[line.p.length - 1];
     k.close(t, {
       at: END,

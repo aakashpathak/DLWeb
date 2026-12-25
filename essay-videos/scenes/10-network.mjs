@@ -231,8 +231,8 @@ export default {
     s.last = d;
 
     k.say(t, 'I wish someone told me this when I started my career.', { mode: 'still', out: b(6.4), noDot: true, ...HOOK });
-    k.say(t, 'Everyone knows them and they know everybody.', { at: b(7), out: b(14.6), size: 104 });
-    k.say(t, 'I saw Ilana Diamond operate firsthand.', { at: b(15.2), out: b(20.8), size: 104 });
+    k.say(t, 'Everyone knows\nIlana Diamond and\nshe knows everybody.', { at: b(7), out: b(14.6), size: 98 });
+    k.say(t, 'I saw her operate firsthand.', { at: b(15.2), out: b(20.8), size: 104 });
     k.say(t, 'I kept going back to listen and take notes.', { at: b(21.3), out: b(28.6), size: 104 });
     k.say(t, 'This conversation packs golden nuggets to help you level up your game.', { at: b(29.2), out: END - 0.3, size: 90 });
     const e = P(v[me]);

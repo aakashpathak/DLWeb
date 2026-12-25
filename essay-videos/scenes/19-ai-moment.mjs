@@ -228,10 +228,10 @@ export default {
     s.last = { x: 540, y: 900, r: 74 };
 
     k.say(t, 'You haven’t had your AI moment yet.', { mode: 'still', out: b(4.9), noDot: true, ...HOOK });
-    ['You open it,', 'you search,', 'you tap around,', 'you check out.'].forEach((q, i) =>
+    ['You open an app,', 'you search,', 'you tap around,', 'you check out.'].forEach((q, i) =>
       k.say(t, q, { at: b([5.6, 7.4, 9.3, 11.2][i]), out: b(13.8), y: 132 + i * 104, size: 92, stagger: 0.04 }),
     );
-    k.say(t, 'You are the one doing all the work.', { at: b(14.4), out: b(19), size: 104 });
+    k.say(t, 'You do all the work.', { at: b(14.4), out: b(19), size: 104 });
     k.say(t, 'An agent is different.', { at: b(19.6), out: b(23.4), size: 104 });
     k.say(t, 'You tell it what you want and it goes and does the work for you.', { at: b(23.9), out: b(31.6), size: 92 });
     k.say(t, 'You go from doing the task to giving the task.', { at: b(32.2), out: END - 0.3, size: 96 });

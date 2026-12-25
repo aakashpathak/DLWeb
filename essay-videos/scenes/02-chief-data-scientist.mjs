@@ -238,7 +238,7 @@ export default {
         color: i < 2 ? mix(k.T.ink, '#6C6C74', seg(t, b(Q[i + 1][1]), b(Q[i + 1][1] + 0.7), E.io2)) : k.T.ink,
       }),
     );
-    k.say(t, 'What needs to be done to double the impact?', { at: b(32.8), out: END - 0.3, size: 104 });
+    k.say(t, 'What do you need to do to double the impact?', { at: b(32.8), out: END - 0.3, size: 104 });
     k.close(t, {
       at: END,
       title: this.title,

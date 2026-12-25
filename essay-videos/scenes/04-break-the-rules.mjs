@@ -248,7 +248,7 @@ export default {
       out: b(18.4),
       size: 92,
     });
-    k.say(t, 'Rob Strasser, Nike’s 1st head of marketing', {
+    k.say(t, 'Memo from Rob Strasser,\nNike’s 1st head of marketing', {
       at: b(12),
       out: b(18.4),
       y: 132 + q.h + 44,
@@ -257,7 +257,7 @@ export default {
       color: k.T.sub,
       balance: false,
     });
-    k.say(t, 'Here are some awesome things to learn from.', { at: b(19), out: b(24.4), size: 104 });
+    k.say(t, 'Learn from these awesome things.', { at: b(19), out: b(24.4), size: 104 });
     k.say(t, 'Watch\n“How to operate.”', { at: b(25), out: b(30.3), size: 96 });
     k.say(t, 'Read\n“The tyranny of ideas.”', { at: b(30.9), out: b(36.3), size: 96 });
     k.say(t, 'Learn\n“40 powerful concepts for understanding the world.”', { at: b(36.9), out: b(44.8), size: 82 });

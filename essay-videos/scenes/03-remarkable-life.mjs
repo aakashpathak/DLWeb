@@ -355,7 +355,7 @@ export default {
     k.say(t, 'I got this exercise\nfrom Debbie Millman.', { at: b(6), out: b(9), size: 96 });
     k.say(t, 'What kind of car do you drive?', { at: b(9.4), out: b(12.4), size: 116, leading: 1.06 });
     k.say(t, 'What does your day look like?', { at: b(12.8), out: b(15.8), size: 116, leading: 1.06 });
-    k.say(t, 'Who are the people you are hanging out with?', { at: b(16.2), out: b(19.8), size: 104 });
+    k.say(t, 'Who are you hanging out with?', { at: b(16.2), out: b(19.8), size: 104 });
     k.say(t, 'What color is your toothbrush?', { at: b(20.3), out: b(23.4), size: 116, leading: 1.06 });
     k.say(t, 'Write like there is no tomorrow.', { at: b(23.9), out: b(27.6), size: 116, leading: 1.06 });
     k.say(t, 'Read it once every year.', { at: b(28), out: END - 0.3, size: 116, leading: 1.06 });

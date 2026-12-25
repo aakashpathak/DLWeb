@@ -184,7 +184,7 @@ export default {
     k.say(t, 'Work intensely for 15, 30, 60 days.', { at: b(11), out: b(17.8), size: 100 });
     k.say(t, 'Focus, change, and get to a new cruising altitude.', { at: b(18.2), out: b(24.4), size: 92 });
     k.say(t, 'Once the intense phase is over, you can relax.', { at: b(24.8), out: b(30), size: 92 });
-    k.say(t, 'Your defaults are updated.', { at: b(30.4), out: b(34), size: 108, leading: 1.06 });
+    k.say(t, 'You have updated your defaults.', { at: b(30.4), out: b(34), size: 108, leading: 1.06 });
     k.say(t, 'Work towards a new baseline every 30 to 90 days.', { at: b(34.4), out: END - 0.3, size: 92 });
     const wx = PER * 4 - 330;
     k.close(t, {

@@ -129,6 +129,15 @@ export default {
         k.clipRect(SX, 0, W, H, () => k.say(t, a, { at: b(27.9 + i * 0.35), out: b(33), y, ...o }));
         k.clipRect(-50, 0, SX + 50, H, () => k.text(z, M, y, { ...o, color: k.A, a: 1 - gone }));
       });
+      k.say(t, 'Many famous people have used this technique.', {
+        at: b(28.9),
+        out: b(34.4),
+        y: 132 + 3 * 124 + 22,
+        size: 40,
+        weight: 500,
+        color: k.T.sub,
+        balance: false,
+      });
       k.line(SX, 100, SX, 1240, { w: 3, color: '#F5F5F7', a: smooth((SX - LX) / 30) * smooth((RX - SX) / 30) * 0.9 });
     }
 

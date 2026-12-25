@@ -61,7 +61,7 @@ export default {
         i = Math.min(a.length - 2, Math.floor(q));
       return lerp(a[i], a[i + 1], q - i);
     };
-    return { radii, agents, run: at(run), me: at(me), hook: layout('Working hard is no longer going to win.', HOOK) };
+    return { radii, agents, run: at(run), me: at(me), hook: layout('You’re no longer going to win working hard.', HOOK) };
   },
   draw(k, t, s) {
     const { radii, agents, hook } = s,
@@ -151,7 +151,7 @@ export default {
       k.dot(x, y, r);
     }
 
-    k.say(t, 'Working hard is no longer going to win.', { mode: 'still', out: b(6), noDot: true, ...HOOK });
+    k.say(t, 'You’re no longer going to win working hard.', { mode: 'still', out: b(6), noDot: true, ...HOOK });
     k.say(t, 'AI agents don’t need to sleep. They just work.', { at: b(6.7), out: b(13.2), size: 96 });
     k.say(t, 'You can have unlimited agents working for you.', { at: b(14), out: b(20.4), size: 96 });
     k.say(t, 'If you are busy, you’re not going to make it.', { at: b(21.2), out: b(28.4), size: 96 });
@@ -161,7 +161,7 @@ export default {
       out: b(44.8),
       size: 80,
     });
-    k.say(t, 'Just sit and think through those things.', { at: b(45.6), out: b(50.4), size: 96 });
+    k.say(t, 'Just sit and think through your problems.', { at: b(45.6), out: b(50.4), size: 96 });
     k.close(t, { at: END, title: this.title, from: { x: CX, y: CY, r: 58 }, avatar: k.avatar });
   },
   // music and sound, in beats

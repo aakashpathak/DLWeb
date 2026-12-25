@@ -213,7 +213,7 @@ export default {
     k.say(t, 'If you could only build one of three things,', { at: b(13.5), out: b(20), size: 100 });
     k.say(t, 'you had to decide what mattered most.', { at: b(20.6), out: b(28.2), size: 100 });
     k.say(t, 'The line is disappearing.', { at: b(28.9), out: b(33), size: 104 });
-    k.say(t, '“You should use AI and build A, B, and C.”', { at: b(33.6), out: b(40), size: 92 });
+    k.say(t, 'The leader urges:\n“You should use AI\nand build A, B, and C.”', { at: b(33.6), out: b(40), size: 92 });
     k.say(t, 'Previously, somebody had to believe pretty strongly that it should exist.', {
       at: b(40.6),
       out: END - 0.3,
