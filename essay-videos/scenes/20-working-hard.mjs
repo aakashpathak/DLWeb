@@ -61,7 +61,7 @@ export default {
         i = Math.min(a.length - 2, Math.floor(q));
       return lerp(a[i], a[i + 1], q - i);
     };
-    return { radii, agents, run: at(run), me: at(me), hook: layout('Hard work is no longer going to win.', HOOK) };
+    return { radii, agents, run: at(run), me: at(me), hook: layout('Working hard is no longer going to win.', HOOK) };
   },
   draw(k, t, s) {
     const { radii, agents, hook } = s,
@@ -97,7 +97,7 @@ export default {
       a0 = -Math.PI / 2;
     const h = hop(t, [
       [b(1.4), p0.x, p0.y, p0.r],
-      [b(3.2), CX, CY - HR, 30, E.io3, 40],
+      [b(3.2), CX, CY - HR, 30, E.io3, 0, 0.3],
     ]);
     let { x, y, r } = h;
     const out = t >= b(3.2) ? 1 : 0,
@@ -151,7 +151,7 @@ export default {
       k.dot(x, y, r);
     }
 
-    k.say(t, 'Hard work is no longer going to win.', { mode: 'still', out: b(6), noDot: true, ...HOOK });
+    k.say(t, 'Working hard is no longer going to win.', { mode: 'still', out: b(6), noDot: true, ...HOOK });
     k.say(t, 'AI agents don’t need to sleep. They just work.', { at: b(6.7), out: b(13.2), size: 96 });
     k.say(t, 'You can have unlimited agents working for you.', { at: b(14), out: b(20.4), size: 96 });
     k.say(t, 'If you are busy, you’re not going to make it.', { at: b(21.2), out: b(28.4), size: 96 });

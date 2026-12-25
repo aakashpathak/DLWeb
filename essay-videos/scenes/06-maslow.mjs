@@ -141,7 +141,7 @@ export default {
       noDot: true,
       ...HOOK,
     });
-    k.say(t, 'Michael Scott achieved success early on in his career.', { at: b(7), out: b(11.4), size: 92 });
+    k.say(t, 'Michael Scott\nsucceeded early on\nin his career.', { at: b(7), out: b(11.4), size: 92 });
     k.say(t, 'He bypassed love and belonging completely.', { at: b(11.8), out: b(15.9), size: 104 });
     k.say(t, 'People go through a crisis when their focus shifts from one level to the other.', {
       at: b(16.3),

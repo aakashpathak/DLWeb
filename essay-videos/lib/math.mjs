@@ -241,15 +241,16 @@ export const alpha = (c, a) => {
   return `rgba(${r},${g},${b},${clamp(a)})`;
 };
 
-/** Path for the dot. keys: [time, x, y, r, ease, lift] with lift = height of the arc into that key. */
+/** Path for the dot. keys: [time, x, y, r, ease, lift, late] with lift = height of the arc into that key, late = share of the time it only falls. */
 export function hop(t, keys) {
   let [, x, y, r] = keys[0];
   for (let i = 1; i < keys.length; i++) {
-    const [t1, x1, y1, r1, e = E.emph, lift = 0] = keys[i],
+    const [t1, x1, y1, r1, e = E.emph, lift = 0, late = 0] = keys[i],
       [t0, x0, y0, r0] = keys[i - 1];
     if (t < t0) break;
-    const p = e(inv(t0, t1, t));
-    x = lerp(x0, x1, p);
+    const q = inv(t0, t1, t),
+      p = e(q);
+    x = lerp(x0, x1, late ? e(clamp((q - late) / (1 - late))) : p); // late: fall first, then travel
     y = lerp(y0, y1, p) - lift * 4 * p * (1 - p);
     r = lerp(r0, r1, p);
     if (t <= t1) break;

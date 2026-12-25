@@ -284,7 +284,7 @@ export default {
     if (t < LAND)
       d = hop(t, [
         [b(1.3), p0.x, p0.y, p0.r],
-        [LAND, sx(0), GY - hill(0) - R - 3, R, E.in2, 70],
+        [LAND, sx(0), GY - hill(0) - R - 3, R, E.in2, 0, 0.3],
       ]);
     else {
       const e = lineAt(u),

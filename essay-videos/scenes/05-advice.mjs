@@ -217,7 +217,7 @@ export default {
       ...HOOK,
     });
     k.say(t, 'Then you decide to apply his contrarian concepts in your daily life.', { at: b(8.7), out: b(14.8), size: 92 });
-    k.say(t, 'He has had a different life than you.', { at: b(15.3), out: b(20), size: 108, leading: 1.06 });
+    k.say(t, 'He has lived\na different life\nthan you.', { at: b(15.3), out: b(20), size: 108, leading: 1.06 });
     k.say(t, 'Find people where the delta from your situation is small,', { at: b(20.5), out: b(28), size: 96 });
     k.say(t, 'so that you can trace back their steps.', { at: b(28.4), out: b(34.2), size: 100 });
     k.say(t, 'Think for yourself and make your own decisions.', { at: b(34.7), out: END - 0.3, size: 100 });

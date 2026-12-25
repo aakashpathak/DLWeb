@@ -237,7 +237,7 @@ export default {
       ['Would you crash?', 12.2],
       ['Maybe.', 13.8],
     ].forEach(([q, at], i) => k.say(t, q, { at: b(at), out: b(17), size: 78, y: 132 + i * 102, balance: false }));
-    k.say(t, 'The only data you can collect is how much distance you traveled.', { at: b(17.6), out: b(24.8), size: 92 });
+    k.say(t, 'You can only collect data on how much distance you traveled.', { at: b(17.6), out: b(24.8), size: 92 });
     k.say(t, 'Decide on a north star metric.', { at: b(25.6), out: b(31.2), size: 108, leading: 1.06 });
     k.say(t, 'Validate the MVP.', { at: b(31.7), out: b(39.4), size: 108 });
     k.say(t, 'Discard or improve.', { at: b(34.6), out: b(39.4), size: 108, y: 132 + 118 });

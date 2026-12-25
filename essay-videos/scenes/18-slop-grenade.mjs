@@ -209,7 +209,7 @@ export default {
     }
 
     k.say(t, 'Everybody seems to be saying they are more productive.', { mode: 'still', out: b(5.6), noDot: true, ...HOOK });
-    k.say(t, 'Nobody is saying that growth is also increasing at the same rate.', { at: b(6.2), out: b(12.8), size: 88 });
+    k.say(t, 'But nobody’s claiming that they’re growing faster.', { at: b(6.2), out: b(12.8), size: 88 });
     k.say(t, 'If you could only build one of three things,', { at: b(13.5), out: b(20), size: 100 });
     k.say(t, 'you had to decide what mattered most.', { at: b(20.6), out: b(28.2), size: 100 });
     k.say(t, 'The line is disappearing.', { at: b(28.9), out: b(33), size: 104 });
