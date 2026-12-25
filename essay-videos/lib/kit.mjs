@@ -434,12 +434,11 @@ export class Kit {
     if (l.dot && from) {
       const p = E.move(inv(at, at + 1.05, t)),
         q = E.emph(inv(at, at + 1.05, t));
+      // travel under the words, then rise into place, so it never slides across the letters
       const tx = X + l.dot.x,
         ty = Y + l.dot.y,
-        mx = (from.x + tx) / 2,
-        my = Math.min(from.y, ty) - 60;
-      const bx = lerp(lerp(from.x, mx, p), lerp(mx, tx, p), p),
-        by = lerp(lerp(from.y, my, p), lerp(my, ty, p), p);
+        bx = lerp(tx, from.x, (1 - p) ** 2),
+        by = lerp(from.y, ty, p * p);
       this.dot(bx, by, lerp(from.r, l.dot.r, q), mix(from.color ?? this.A, this.A, q));
     }
     const f = seg(t, at + 0.7, at + 1.5),
