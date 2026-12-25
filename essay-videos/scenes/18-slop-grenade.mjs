@@ -144,7 +144,7 @@ export default {
           k.box(-29, -29, 58, 58, { r: 13, fill: mix('#A2A2AA', k.A, sel) });
           k.text('B', 0, -13, { size: 36, weight: 600, align: 'center', color: '#F5F5F7', balance: false });
         },
-        { x, y, s: z, rot: pick.rot * (1 - sel) },
+        { x, y, s: z, rot: pick.rot * (1 - sel), a: up > 0 ? 1 : clamp((y - 440) / 130) }, // stays out of the words on its way down
       );
     }
 
