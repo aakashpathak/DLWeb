@@ -1,0 +1,13 @@
+{
+  "name": "abl-essay-videos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "fontkit": "^2.0.4"
+  }
+}
