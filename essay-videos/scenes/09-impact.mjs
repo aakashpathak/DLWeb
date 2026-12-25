@@ -64,7 +64,7 @@ export default {
       sc = lerp(1, 0.56, end),
       PX = (x, z) => 540 + (((x + bend(z)) * F) / z) * sc,
       PY = (z) => hz + ((F * 1.05) / z) * sc;
-    const near = 0.9,
+    const near = 0.9 * sc, // the road always runs past the bottom of the frame
       far = 46,
       zs = Array.from({ length: 70 }, (_, i) => near * (far / near) ** (i / 69));
     // ---- road
@@ -93,7 +93,7 @@ export default {
       const per = 2.4,
         o = dist % per;
       for (let q = -o; q < 40; q += per) {
-        const z0 = Math.max(near, q),
+        const z0 = Math.max(0.9, q),
           z1 = Math.min(40, q + 1.1);
         if (z1 <= z0) continue;
         const p = [
