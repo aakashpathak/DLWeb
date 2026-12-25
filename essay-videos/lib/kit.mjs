@@ -114,6 +114,15 @@ export class Kit {
     c.fill();
     c.restore();
   }
+  /** A value that may change only once per frame, so the digits of a counter are never motion blurred. */
+  hold(t, key, value) {
+    this.held ??= new Map();
+    const frame = Math.round(t * 30),
+      was = this.held.get(key);
+    if (was?.frame === frame) return was.value;
+    this.held.set(key, { frame, value });
+    return value;
+  }
   /** Many dots, one colour. list: [x,y,r][] */
   dots(list, color = this.T.ink, a = 1) {
     if (a <= 0.002 || !list.length) return;

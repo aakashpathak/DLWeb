@@ -136,7 +136,7 @@ export default {
       y = lerp(y, py, on);
       r = lerp(r, 24, on);
       const m = Math.floor(go * 180 + 0.001),
-        str = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+        str = k.hold(t, 'hours', `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`);
       k.text(str, CX, cy - 58, { size: 104, weight: 600, align: 'center', tnum: true, a: on, balance: false, tracking: -0.03 });
       k.text('hours', CX, cy + 52, { size: 38, weight: 500, align: 'center', a: on, color: k.T.sub, balance: false });
     }

@@ -195,7 +195,7 @@ export default {
     // ---- miles
     const ma = seg(t, b(4), b(5)) * (1 - seg(t, b(14), b(15), E.io2));
     if (ma > 0) {
-      const mi = (12 * clamp(u / HB)).toFixed(1),
+      const mi = k.hold(t, 'miles', (12 * clamp(u / HB)).toFixed(1)),
         l = k.text(mi, M, 1204, { size: 92, weight: 600, tnum: true, tracking: -0.03, a: ma, balance: false });
       k.text('miles', M + l.w + 20, 1204 + l.cap - 27, { size: 38, weight: 500, color: k.T.sub, a: ma, balance: false });
     }
@@ -261,8 +261,9 @@ export default {
           const hr = laps * 2.4,
             hh = Math.floor(hr + 0.001),
             mm = Math.floor((hr - hh) * 60 + 0.01),
+            clock = k.hold(t, 'hours', `${hh}:${String(Math.max(0, mm)).padStart(2, '0')}`),
             na = seg(t, b(26), b(27));
-          k.text(`${hh}:${String(Math.max(0, mm)).padStart(2, '0')}`, TX, TY - 50, {
+          k.text(clock, TX, TY - 50, {
             size: 88,
             weight: 600,
             align: 'center',

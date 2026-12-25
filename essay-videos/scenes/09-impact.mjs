@@ -201,7 +201,7 @@ export default {
       k.line(0, y0, W, y0, { w: 2, color: '#33333A' });
       const na = seg(t, b(17.6), b(18.8)) * (1 - seg(t, b(24.4), b(25.2), E.io2));
       if (na > 0) {
-        const n = Math.floor(dist * 137).toLocaleString('en-US');
+        const n = k.hold(t, 'distance', Math.floor(dist * 137).toLocaleString('en-US'));
         k.text(n, 540, 740, { size: 168, weight: 600, align: 'center', tnum: true, tracking: -0.035, a: na, balance: false });
         k.text('distance traveled', 540, 892, { size: 42, weight: 500, align: 'center', color: k.T.sub, a: na, balance: false });
       }
